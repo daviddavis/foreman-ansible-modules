@@ -243,130 +243,10 @@ interactions:
       User-Agent:
       - apypie (https://github.com/Apipie/apypie)
     method: GET
-    uri: https://foreman.example.org/katello/api/organizations/9/environments?search=name%3D%22Library%22&per_page=4294967296
+    uri: https://foreman.example.org/katello/api/content_view_environments?organization_id=9&search=label%3D%22Library%2Fmy_content%22&per_page=4294967296
   response:
     body:
-      string: '{"total":1,"subtotal":1,"selectable":1,"page":1,"per_page":4294967296,"error":null,"search":"name=\"Library\"","sort":{"by":"name","order":"asc"},"results":[{"library":true,"registry_name_pattern":null,"registry_unauthenticated_pull":false,"id":11,"name":"Library","label":"Library","description":null,"organization_id":9,"organization":{"name":"Test
-        Org1","label":"Test_Org1","id":9},"created_at":"2026-09-30 13:22:24 UTC","updated_at":"2026-09-30
-        13:22:24 UTC","prior":null,"successor":null,"counts":{"content_hosts":0,"content_views":1,"packages":0,"module_streams":0,"errata":{"security":0,"bugfix":0,"enhancement":0,"total":0},"yum_repositories":0,"docker_repositories":0,"ostree_repositories":0,"products":0,"debs":0,"deb_repositories":0},"permissions":{"create_lifecycle_environments":true,"view_lifecycle_environments":true,"edit_lifecycle_environments":true,"destroy_lifecycle_environments":false,"promote_or_remove_content_views_to_environments":true},"content_views":[{"name":"my_content","id":13}],"capsules":[{"id":1,"name":"foreman.example.org","lifecycle_environments":[{"id":1},{"id":10},{"id":11},{"id":13}]}]}]}
-
-        '
-    headers:
-      Cache-Control:
-      - max-age=0, private, must-revalidate
-      Connection:
-      - Keep-Alive
-      Content-Length:
-      - '1155'
-      Content-Type:
-      - application/json; charset=utf-8
-      Foreman_api_version:
-      - '2'
-      Foreman_current_location:
-      - ; ANY
-      Foreman_current_organization:
-      - 9; Test Org1
-      Foreman_version:
-      - 5.0.0
-      Keep-Alive:
-      - timeout=15, max=96
-      content-security-policy:
-      - 'default-src ''self''; child-src ''self''; connect-src ''self'' ws: wss:;
-        img-src ''self'' data:; script-src ''unsafe-eval'' ''unsafe-inline'' ''self'';
-        style-src ''unsafe-inline'' ''self'''
-      strict-transport-security:
-      - max-age=631139040; includeSubdomains
-      x-content-type-options:
-      - nosniff
-      x-download-options:
-      - noopen
-      x-frame-options:
-      - sameorigin
-      x-permitted-cross-domain-policies:
-      - none
-      x-xss-protection:
-      - '0'
-    status:
-      code: 200
-      message: OK
-- request:
-    body: null
-    headers:
-      Accept:
-      - application/json;version=2
-      Accept-Encoding:
-      - gzip, deflate
-      Connection:
-      - keep-alive
-      User-Agent:
-      - apypie (https://github.com/Apipie/apypie)
-    method: GET
-    uri: https://foreman.example.org/katello/api/organizations/9/content_views?environment_id=11&search=name%3D%22my_content%22&per_page=4294967296
-  response:
-    body:
-      string: '{"total":2,"subtotal":1,"selectable":1,"page":1,"per_page":4294967296,"error":null,"search":"name=\"my_content\"","sort":{"by":"name","order":"asc"},"results":[{"composite":false,"rolling":false,"component_ids":[],"duplicate_repositories_to_publish":[],"default":false,"version_count":1,"latest_version":"1.0","latest_version_id":25,"auto_publish":false,"solve_dependencies":false,"import_only":false,"generated_for":"none","related_cv_count":0,"related_composite_cvs":[],"filtered":false,"needs_publish":false,"environment_ids":[11],"repository_ids":[],"id":13,"name":"my_content","label":"my_content","description":null,"organization_id":9,"organization":{"name":"Test
-        Org1","label":"Test_Org1","id":9},"created_at":"2026-09-30 13:22:30 UTC","updated_at":"2026-09-30
-        13:22:31 UTC","last_task":{"id":"6188ffad-922f-4119-baf4-21225d055d00","started_at":"2026-09-30
-        13:22:31 UTC","result":"success","last_sync_words":"7 minutes"},"latest_version_environments":[{"id":11,"name":"Library","label":"Library"}],"repositories":[],"versions":[{"id":25,"version":"1.0","published":"2026-09-30
-        13:22:31 UTC","description":null,"environment_ids":[11],"filters_applied":false,"published_at_words":"7
-        minutes"}],"components":[],"content_view_components":[],"activation_keys":[],"hosts":[],"hostgroups":[{"id":2,"name":"New
-        host group"}],"next_version":"2.0","last_published":"2026-09-30 13:22:31 UTC","environments":[{"id":11,"label":"Library","name":"Library","activation_keys":[],"hosts":[],"hostgroups":[2],"permissions":{"readable":true}}]}]}
-
-        '
-    headers:
-      Cache-Control:
-      - max-age=0, private, must-revalidate
-      Connection:
-      - Keep-Alive
-      Content-Length:
-      - '1535'
-      Content-Type:
-      - application/json; charset=utf-8
-      Foreman_api_version:
-      - '2'
-      Foreman_current_location:
-      - ; ANY
-      Foreman_current_organization:
-      - 9; Test Org1
-      Foreman_version:
-      - 5.0.0
-      Keep-Alive:
-      - timeout=15, max=95
-      content-security-policy:
-      - 'default-src ''self''; child-src ''self''; connect-src ''self'' ws: wss:;
-        img-src ''self'' data:; script-src ''unsafe-eval'' ''unsafe-inline'' ''self'';
-        style-src ''unsafe-inline'' ''self'''
-      strict-transport-security:
-      - max-age=631139040; includeSubdomains
-      x-content-type-options:
-      - nosniff
-      x-download-options:
-      - noopen
-      x-frame-options:
-      - sameorigin
-      x-permitted-cross-domain-policies:
-      - none
-      x-xss-protection:
-      - '0'
-    status:
-      code: 200
-      message: OK
-- request:
-    body: null
-    headers:
-      Accept:
-      - application/json;version=2
-      Accept-Encoding:
-      - gzip, deflate
-      Connection:
-      - keep-alive
-      User-Agent:
-      - apypie (https://github.com/Apipie/apypie)
-    method: GET
-    uri: https://foreman.example.org/katello/api/content_view_environments?organization_id=9&lifecycle_environment_id=11&content_view_id=13&per_page=4294967296
-  response:
-    body:
-      string: '{"total":1,"subtotal":1,"selectable":1,"page":1,"per_page":4294967296,"error":null,"search":null,"sort":{"by":"id","order":"asc"},"results":[{"default":false,"id":31,"name":"Library/my_content","label":"Library/my_content","created_at":"2026-09-30
+      string: '{"total":1,"subtotal":1,"selectable":1,"page":1,"per_page":4294967296,"error":null,"search":"label=\"Library/my_content\"","sort":{"by":"id","order":"asc"},"results":[{"default":false,"id":31,"name":"Library/my_content","label":"Library/my_content","created_at":"2026-09-30
         13:22:31 UTC","updated_at":"2026-09-30 13:22:31 UTC","organization":{"name":"Test
         Org1","label":"Test_Org1","id":9},"activation_keys":[],"hostgroups":[{"id":2,"name":"New
         host group","title":"New host group"}],"content_view":{"id":13,"name":"my_content","label":"my_content","default":false},"lifecycle_environment":{"id":11,"name":"Library","label":"Library","library":true},"environment":{"id":11,"name":"Library","label":"Library","library":true},"activation_keys_count":0,"hosts_count":0,"hostgroups_count":1}]}
@@ -378,7 +258,7 @@ interactions:
       Connection:
       - Keep-Alive
       Content-Length:
-      - '764'
+      - '790'
       Content-Type:
       - application/json; charset=utf-8
       Foreman_api_version:

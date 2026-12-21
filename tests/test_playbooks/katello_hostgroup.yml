@@ -48,8 +48,7 @@
         hostgroup_organizations: "{{ hostgroup.organizations }}"
         hostgroup_organization: "{{ hostgroup.organizations | first }}"
         hostgroup_content_source: "{{ hostgroup.content_source }}"
-        hostgroup_lifecycle_environment: "{{ hostgroup.lifecycle_environment }}"
-        hostgroup_content_view: "{{ hostgroup.content_view.name }}"
+        hostgroup_content_view_environment: "{{ hostgroup.lifecycle_environment }}/{{ hostgroup.content_view.name }}"
         hostgroup_parameters:
           - name: test_param_one
             parameter_type: string
@@ -66,8 +65,7 @@
         hostgroup_organizations: "{{ hostgroup.organizations }}"
         hostgroup_organization: "{{ hostgroup.organizations | first }}"
         hostgroup_content_source: "{{ hostgroup.content_source }}"
-        hostgroup_lifecycle_environment: "{{ hostgroup.lifecycle_environment }}"
-        hostgroup_content_view: "{{ hostgroup.content_view.name }}"
+        hostgroup_content_view_environment: "{{ hostgroup.lifecycle_environment }}/{{ hostgroup.content_view.name }}"
         hostgroup_parameters:
           - name: test_param_one
             parameter_type: string
