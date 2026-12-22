@@ -67,12 +67,14 @@ options:
     version_added: 2.1.0
   content_view_environment:
     description:
-      - Content view environment specified as a label.
-      - 'Labels have the format "lifecycle_environment_label/content_view_label",
-        for example "Library/Default_Organization_View".'
+      - A single content view environment label to assign to the hostgroup.
+      - Use C(lifecycle_environment_label/content_view_label), for example C(Production/RHEL_9).
+        For the Default Organization View in Library, use C(Library).
+      - Requires I(organization) to look up the label, even if I(organizations) is set.
       - Mutually exclusive with I(content_view) and I(lifecycle_environment).
       - Only available for Katello installations.
     type: str
+    version_added: 6.1.0
 extends_documentation_fragment:
   - theforeman.foreman.foreman
   - theforeman.foreman.foreman.entity_state
@@ -128,14 +130,17 @@ EXAMPLES = '''
     puppet_ca_proxy: puppet-proxy.example.com
     openscap_proxy: openscap-proxy.example.com
 
-- name: "My katello related hostgroup"
+- name: "Assign a content view environment to a hostgroup"
   theforeman.foreman.hostgroup:
+    username: "{{ foreman_username }}"
+    password: "{{ foreman_password }}"
+    server_url: "https://foreman.example.com"
     organization: "My Org"
-    name: "kt hostgroup"
+    name: "Production servers"
     content_source: capsule.example.com
-    lifecycle_environment: "Production"
-    content_view: "My content view"
+    content_view_environment: "Production/RHEL_9"
     activation_keys: "my_prod_ak"
+    state: present
 
 - name: "Delete a Hostgroup"
   theforeman.foreman.hostgroup:

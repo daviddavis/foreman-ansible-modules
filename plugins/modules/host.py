@@ -265,14 +265,16 @@ options:
   content_view_environments:
     description:
       - A non-empty list of content view environment labels in priority order, highest first.
-      - Omit this parameter to leave the current assignments unchanged.
-      - Only the first occurrence of each label is used.
-      - 'Labels have the format "lifecycle_environment_label/content_view_label",
-        for example "Library/Default_Organization_View".'
+      - This list replaces all current assignments. Omit this parameter to leave them unchanged.
+      - Use C(lifecycle_environment_label/content_view_label), for example C(Production/RHEL_9).
+        For the Default Organization View in Library, use C(Library).
+      - Reordering labels changes their priority. Only the first occurrence of each label is used.
       - Mutually exclusive with I(content_view) and I(lifecycle_environment).
-      - Only available for Katello installations.
+      - Only available for Katello installations. Before Katello 5.1, enable C(allow_multiple_content_views)
+        to assign multiple environments. Katello 5.1 and later no longer require this setting.
     type: list
     elements: str
+    version_added: 6.1.0
 extends_documentation_fragment:
   - theforeman.foreman.foreman
   - theforeman.foreman.foreman.entity_state
@@ -308,6 +310,18 @@ EXAMPLES = '''
     server_url: "https://foreman.example.com"
     name: "new_host"
     managed: false
+    state: present
+
+- name: "Assign content view environments to an existing host in priority order"
+  theforeman.foreman.host:
+    username: "{{ foreman_username }}"
+    password: "{{ foreman_password }}"
+    server_url: "https://foreman.example.com"
+    name: "web01.example.com"
+    organization: "My Org"
+    content_view_environments:
+      - "Production/RHEL_9"
+      - "Production/Monitoring"
     state: present
 
 - name: "Create a VM with 2 CPUs and 4GB RAM"
