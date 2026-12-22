@@ -1,0 +1,6 @@
+---
+host_name: fam-cvenv.example.com
+host_organization: FAM CVEnv Test
+host_location: FAM CVEnv Location
+katello_hostgroup: FAM CVEnv Hostgroup
+katello_content_view: FAM Base

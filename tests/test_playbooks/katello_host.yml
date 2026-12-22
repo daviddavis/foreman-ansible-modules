@@ -1,0 +1,160 @@
+---
+- hosts: localhost
+  collections:
+    - theforeman.foreman
+  tags: [setup]
+  gather_facts: false
+  vars_files:
+    - vars/server.yml
+    - vars/katello_host.yml
+  tasks:
+    - include_tasks: tasks/organization.yml
+      vars:
+        organization_name: "{{ host_organization }}"
+        organization_state: present
+    - include_tasks: tasks/location.yml
+      vars:
+        location_name: "{{ host_location }}"
+        location_organizations:
+          - "{{ host_organization }}"
+        location_state: present
+    - include_tasks: tasks/content_view.yml
+      vars:
+        organization_name: "{{ host_organization }}"
+        content_view_name: "{{ katello_content_view }}"
+    - include_tasks: tasks/content_view_version.yml
+      vars:
+        organization_name: "{{ host_organization }}"
+        content_view_name: "{{ katello_content_view }}"
+        version: '1.0'
+    - include_tasks: tasks/hostgroup.yml
+      vars:
+        hostgroup_name: "{{ katello_hostgroup }}"
+        hostgroup_organization: "{{ host_organization }}"
+        hostgroup_content_view_environment: Library
+
+- hosts: tests
+  collections:
+    - theforeman.foreman
+  tags: [test]
+  gather_facts: false
+  vars_files:
+    - vars/server.yml
+    - vars/katello_host.yml
+  vars:
+    host_managed: false
+  tasks:
+    - name: assign a different content view environment to the hostgroup
+      include_tasks: tasks/hostgroup.yml
+      vars:
+        hostgroup_name: "{{ katello_hostgroup }}"
+        hostgroup_organization: "{{ host_organization }}"
+        hostgroup_content_view_environment: Library/FAM_Base
+        hostgroup_state: present
+        expected_change: "{{ item }}"
+      loop: [true, false]
+
+    - name: create a host with multiple environments in priority order
+      include_tasks: tasks/host.yml
+      vars:
+        host_content_view_environments:
+          - Library/FAM_Base
+          - Library
+        expected_change: true
+
+    - name: repeating the assignment with a duplicate does not change priority
+      include_tasks: tasks/host.yml
+      vars:
+        host_content_view_environments:
+          - Library/FAM_Base
+          - Library
+          - Library/FAM_Base
+        expected_change: false
+
+    - name: change priority and verify the new order is idempotent
+      include_tasks: tasks/host.yml
+      vars:
+        host_content_view_environments:
+          - Library
+          - Library/FAM_Base
+        expected_change: "{{ item }}"
+      loop: [true, false]
+
+    - name: verify the stored priority order on the second run
+      assert:
+        that:
+          - result.entity.hosts[0].content_facet_attributes.content_view_environments | map(attribute='label') | list == ['Library', 'Library/FAM_Base']
+
+    - name: remove one environment and verify the remaining assignment
+      include_tasks: tasks/host.yml
+      vars:
+        host_content_view_environments:
+          - Library/FAM_Base
+        expected_change: "{{ item }}"
+      loop: [true, false]
+
+    - name: add an environment back without changing the first priority
+      include_tasks: tasks/host.yml
+      vars:
+        host_content_view_environments:
+          - Library/FAM_Base
+          - Library
+        expected_change: "{{ item }}"
+      loop: [true, false]
+
+    # Only Katello can validate labels, so check mode cannot detect this error.
+    - name: reject an unknown content view environment
+      include_tasks: tasks/host.yml
+      vars:
+        host_content_view_environments:
+          - Library/Missing_CVEnv
+        expected_error_message: 'No content view environments found with names: Library/Missing_CVEnv'
+      when: not ansible_check_mode
+
+    - name: reject an empty list of content view environments
+      include_tasks: tasks/host.yml
+      vars:
+        host_content_view_environments: []
+        expected_error_message: must contain at least one label
+
+    - name: reject labels combined with legacy parameters
+      include_tasks: tasks/host.yml
+      vars:
+        host_content_view_environments: [Library]
+        host_content_view: "{{ item.content_view | default(omit) }}"
+        host_lifecycle_environment: "{{ item.lifecycle_environment | default(omit) }}"
+        expected_error_message: mutually exclusive
+      loop:
+        - content_view: "{{ katello_content_view }}"
+        - lifecycle_environment: Library
+
+- hosts: localhost
+  collections:
+    - theforeman.foreman
+  tags: [teardown]
+  gather_facts: false
+  vars_files:
+    - vars/server.yml
+    - vars/katello_host.yml
+  tasks:
+    - include_tasks: tasks/host.yml
+      vars:
+        host_state: absent
+    - include_tasks: tasks/hostgroup.yml
+      vars:
+        hostgroup_name: "{{ katello_hostgroup }}"
+        hostgroup_state: absent
+    - include_tasks: tasks/content_view.yml
+      vars:
+        organization_name: "{{ host_organization }}"
+        content_view_name: "{{ katello_content_view }}"
+        content_view_state: absent
+    - include_tasks: tasks/location.yml
+      vars:
+        location_name: "{{ host_location }}"
+        location_state: absent
+    - include_tasks: tasks/organization.yml
+      vars:
+        organization_name: "{{ host_organization }}"
+        organization_state: absent
+...

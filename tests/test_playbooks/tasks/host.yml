@@ -44,6 +44,12 @@
     interfaces_attributes: "{{ host_interfaces_attributes | default(omit) }}"
     state: "{{ host_state | default(omit) }}"
   register: result
+  ignore_errors: "{{ expected_error_message is defined }}"
+- assert:
+    that:
+      - result is failed
+      - expected_error_message in result.msg
+  when: expected_error_message is defined
 - assert:
     fail_msg: "Ensuring host is {{ host_state }} failed! (expected_change: {{ expected_change | default('unknown') }})"
     that:

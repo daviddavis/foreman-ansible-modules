@@ -10,7 +10,10 @@ except ImportError:
     from urllib.parse import urlparse, urlunparse
 
 FILTER_REQUEST_HEADERS = ['Authorization', 'Cookie']
-FILTER_RESPONSE_HEADERS = ['Apipie-Checksum', 'Date', 'ETag', 'Server', 'Set-Cookie', 'Via', 'X-Powered-By', 'X-Request-Id', 'X-Runtime']
+FILTER_RESPONSE_HEADERS = [
+    'Apipie-Checksum', 'Date', 'ETag', 'Server', 'Set-Cookie', 'Via', 'X-Powered-By', 'X-Request-Id', 'X-Runtime',
+    'X-Bullet-Console-Text', 'X-Bullet-Footer-Text',
+]
 
 
 def safe_method_matcher(r1, r2):

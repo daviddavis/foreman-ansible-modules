@@ -264,7 +264,8 @@ options:
         type: dict
   content_view_environments:
     description:
-      - List of content view environment labels in priority order, highest first.
+      - A non-empty list of content view environment labels in priority order, highest first.
+      - Omit this parameter to leave the current assignments unchanged.
       - Only the first occurrence of each label is used.
       - 'Labels have the format "lifecycle_environment_label/content_view_label",
         for example "Library/Default_Organization_View".'
@@ -480,6 +481,9 @@ def main():
         module.fail_json(msg="The hostname must be FQDN")
 
     if not module.desired_absent:
+        if module.foreman_params.get('content_view_environments') == []:
+            module.fail_json(msg="'content_view_environments' must contain at least one label. Omit it to leave assignments unchanged.")
+
         if 'build' in module.foreman_params and module.foreman_params['build']:
             # When 'build'=True, 'managed' has to be True. Assuming that user's priority is to build.
             if 'managed' in module.foreman_params and not module.foreman_params['managed']:
