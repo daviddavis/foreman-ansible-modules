@@ -264,7 +264,8 @@ options:
         type: dict
   content_view_environments:
     description:
-      - List of content view environments specified as labels.
+      - List of content view environment labels in priority order, highest first.
+      - Only the first occurrence of each label is used.
       - 'Labels have the format "lifecycle_environment_label/content_view_label",
         for example "Library/Default_Organization_View".'
       - Mutually exclusive with I(content_view) and I(lifecycle_environment).

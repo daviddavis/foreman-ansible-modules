@@ -17,7 +17,7 @@ import traceback
 
 from contextlib import contextmanager
 
-from collections import defaultdict
+from collections import OrderedDict, defaultdict
 from functools import wraps
 
 from ansible.module_utils.basic import AnsibleModule, missing_required_lib, env_fallback
@@ -430,18 +430,13 @@ class HostMixin(ParametersMixin):
                 self.foreman_params['content_view_environment_id'] = cve['id']
 
     def _handle_content_view_environments(self, entity):
-        content_view_environments = self.foreman_params.pop('content_view_environments')
-        desired = set(content_view_environments)
-        if entity:
-            current = set()
-            for cve in entity.get('content_facet_attributes', {}).get('content_view_environments', []):
-                label = cve.get('label')
-                if label:
-                    current.add(label)
-        else:
-            current = set()
+        labels = self.foreman_params.pop('content_view_environments')
+        # Katello assigns priority by position and keeps the first occurrence of each label.
+        desired = list(OrderedDict.fromkeys(labels))
+        facet = (entity or {}).get('content_facet_attributes') or {}
+        current = [cve['label'] for cve in facet.get('content_view_environments', []) if cve.get('label')]
         if desired != current:
-            self.foreman_params['content_view_environments'] = sorted(list(desired))
+            self.foreman_params['content_view_environments'] = desired
 
     def _handle_content_view_environment(self, entity):
         label = self.foreman_params.pop('content_view_environment')
