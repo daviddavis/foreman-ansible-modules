@@ -36,6 +36,7 @@
     lifecycle_environment: "{{ item.lifecycle_environment | default(omit) }}"
     kickstart_repository: "{{ item.kickstart_repository | default(omit) }}"
     content_view: "{{ item.content_view | default(omit) }}"
+    content_view_environment: "{{ item.content_view_environment | default(omit) }}"
     activation_keys: "{{ item.activation_keys | default(omit) }}"
     state: "{{ item.state | default(omit) }}"
   no_log: "{{ item.root_pass is defined }}"

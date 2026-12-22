@@ -10,7 +10,8 @@ This role supports the [Common Role Variables](https://github.com/theforeman/for
 
 - `foreman_hostgroups`: List of hostgroups to manage that are each represented as a dictionary. See module documentation for a list of available options for each hostgroup.
   Hostgroups may have any set of fields defined on them and may optionally define a `parent` for nested hostgroups.
-  A variety of examples are demonstrated in the data structure below:
+  On Katello, set `organization` and `content_view_environment` to assign a single content view environment by label (for example, `Production/CentOS_7`).
+  Do not combine `content_view_environment` with `content_view` or `lifecycle_environment`.
 
 ```yaml
 foreman_hostgroups:
@@ -26,8 +27,7 @@ foreman_hostgroups:
     openscap_proxy: openscap-proxy.example.com
   - name: "CentOS 7"
     organization: "Default Organization"
-    lifecycle_environment: "Production"
-    content_view: "CentOS 7"
+    content_view_environment: "Production/CentOS_7"
     activation_keys: centos-7
   - name: "Webserver"
     parent: "CentOS 7"
@@ -63,8 +63,7 @@ This example creates several hostgroups with some nested examples.
             openscap_proxy: openscap-proxy.example.com
           - name: "CentOS 7"
             organization: "Default Organization"
-            lifecycle_environment: "Production"
-            content_view: "CentOS 7"
+            content_view_environment: "Production/CentOS_7"
             activation_keys: centos-7
           - name: "Webserver"
             parent: "CentOS 7"

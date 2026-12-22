@@ -40,24 +40,24 @@
     - vars/server.yml
     - vars/hostgroup.yml
   tasks:
-    - name: create HG
-      include_tasks: tasks/hostgroup.yml
+    - name: create hostgroup with a content view environment through the role
+      include_role:
+        name: hostgroups
       vars:
-        hostgroup_name: "New host group"
-        hostgroup_locations: "{{ hostgroup.locations }}"
-        hostgroup_organizations: "{{ hostgroup.organizations }}"
-        hostgroup_organization: "{{ hostgroup.organizations | first }}"
-        hostgroup_content_source: "{{ hostgroup.content_source }}"
-        hostgroup_content_view_environment: "{{ hostgroup.lifecycle_environment }}/{{ hostgroup.content_view.name }}"
-        hostgroup_parameters:
-          - name: test_param_one
-            parameter_type: string
-            value: oneoneone
-        hostgroup_activation_keys: key_one
-        hostgroup_state: present
-        expected_change: true
+        foreman_hostgroups:
+          - name: "New host group"
+            locations: "{{ hostgroup.locations }}"
+            organizations: "{{ hostgroup.organizations }}"
+            organization: "{{ hostgroup.organizations | first }}"
+            content_source: "{{ hostgroup.content_source }}"
+            content_view_environment: "{{ hostgroup.lifecycle_environment }}/{{ hostgroup.content_view.name }}"
+            parameters:
+              - name: test_param_one
+                parameter_type: string
+                value: oneoneone
+            activation_keys: key_one
 
-    - name: create HG again, no change
+    - name: verify the module makes no changes after the role
       include_tasks: tasks/hostgroup.yml
       vars:
         hostgroup_name: "New host group"
